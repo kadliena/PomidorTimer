@@ -69,6 +69,10 @@
   <ItemGroup>
     <Content Include="Global.asax" />
     <Content Include="Main.aspx" />
+    <Content Include="Scripts\PomodoroSound.js" />
+    <Content Include="Scripts\PomodoroTabTimer.js" />
+    <Content Include="Scripts\SettingsValidation.js" />
+    <Content Include="Style.css" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
