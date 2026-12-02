@@ -39,13 +39,11 @@ function initSettingsValidation() {
         function validateInput() {
             input.setCustomValidity("");
 
-            if (input.value.trim() === "")
-            {
+            if (input.value.trim() === "") {
                 input.setCustomValidity(
                     "Заполните поле «" + setting.name + "»."
                 );
-            } else if (!Number.isInteger(Number(input.value)))
-            {
+            } else if (!Number.isInteger(Number(input.value))) {
                 input.setCustomValidity("Введите целое число.");
             } else if (
                 Number(input.value) < setting.min ||
@@ -61,12 +59,13 @@ function initSettingsValidation() {
         input.addEventListener("input", validateInput);
         input.addEventListener("change", validateInput);
         input.addEventListener("invalid", validateInput);
+
+        // проверяем значение при первоначальной загрузке
+        validateInput();
     });
 }
 
-// первоначальная загрузка страницы
-document.addEventListener("DOMContentLoaded", function ()
-{
+document.addEventListener("DOMContentLoaded", function () {
     initSettingsValidation();
 
     // повторная инициализация после обновлений ASP.NET UpdatePanel
@@ -77,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function ()
 
 // закрытие окна настроек при нажатии за пределами окна
 function closeSettingsOnOutsideClick(event) {
-    if (event.target.id === "SettingsPanel") {
+    if (event.target === event.currentTarget) {
         const cancelButton = document.getElementById("CancelSettingsButton");
 
         if (cancelButton) {
@@ -85,4 +84,5 @@ function closeSettingsOnOutsideClick(event) {
         }
     }
 }
+
 

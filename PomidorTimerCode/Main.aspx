@@ -355,7 +355,9 @@
                             ID="SaveSettingsButton"
                             runat="server"
                             Text="Сохранить настройки"
-                            OnClick="SaveSettingsButton_Click" />
+                            OnClick="SaveSettingsButton_Click"
+                            CausesValidation="false"
+                            UseSubmitBehavior="false"/>
 
                         <!-- Отмена изменений -->
                         <asp:Button
@@ -375,6 +377,7 @@
                             CausesValidation="false"
                             UseSubmitBehavior="false"/>
                     </p>
+                    </div>
                 </asp:Panel>
 
             </ContentTemplate>

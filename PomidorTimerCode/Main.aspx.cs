@@ -218,6 +218,12 @@ namespace PomidorTimerCode
         protected void Page_Load(object sender, EventArgs e)
         {
             ConfigureSettingsInputs();
+
+            CancelSettingsButton.Attributes["formnovalidate"] = "formnovalidate";
+            ResetSettingsButton.Attributes["formnovalidate"] = "formnovalidate";
+
+            ScriptManager1.RegisterPostBackControl(SaveSettingsButton);
+
             if (!IsPostBack)
             {
                 CurrentMode = "Work";
@@ -358,32 +364,70 @@ namespace PomidorTimerCode
             int longBreak;
             int volume;
 
-            // проверяем введённые значения
+            // проверяем, что во все поля введены целые числа
             if (!int.TryParse(PomodoroInput.Text, out work) ||
                 !int.TryParse(ShortBreakInput.Text, out shortBreak) ||
                 !int.TryParse(LongBreakInput.Text, out longBreak) ||
                 !int.TryParse(VolumeInput.Text, out volume))
             {
                 SettingsPanel.Visible = true;
+
+                ScriptManager.RegisterStartupScript(
+                    UpdatePanel1,
+                    UpdatePanel1.GetType(),
+                    "InvalidNumber",
+                    "alert('Заполните все поля целыми числами.');",
+                    true
+                );
+
                 return;
             }
 
-            // проверяем продолжительность интервалов
+            // проверяем продолжительность рабочего интервала
             if (work < 1 || work > 180)
             {
                 SettingsPanel.Visible = true;
+
+                ScriptManager.RegisterStartupScript(
+                    UpdatePanel1,
+                    UpdatePanel1.GetType(),
+                    "InvalidWork",
+                    "alert('Рабочий интервал должен быть от 1 до 180 минут.');",
+                    true
+                );
+
                 return;
             }
 
+            // проверяем продолжительность короткого перерыва
             if (shortBreak < 1 || shortBreak > 60)
             {
                 SettingsPanel.Visible = true;
+
+                ScriptManager.RegisterStartupScript(
+                    UpdatePanel1,
+                    UpdatePanel1.GetType(),
+                    "InvalidShortBreak",
+                    "alert('Короткий перерыв должен быть от 1 до 60 минут.');",
+                    true
+                );
+
                 return;
             }
 
+            // проверяем продолжительность длинного перерыва
             if (longBreak < 1 || longBreak > 120)
             {
                 SettingsPanel.Visible = true;
+
+                ScriptManager.RegisterStartupScript(
+                    UpdatePanel1,
+                    UpdatePanel1.GetType(),
+                    "InvalidLongBreak",
+                    "alert('Длинный перерыв должен быть от 1 до 120 минут.');",
+                    true
+                );
+
                 return;
             }
 
@@ -391,6 +435,15 @@ namespace PomidorTimerCode
             if (volume < 0 || volume > 100)
             {
                 SettingsPanel.Visible = true;
+
+                ScriptManager.RegisterStartupScript(
+                    UpdatePanel1,
+                    UpdatePanel1.GetType(),
+                    "InvalidVolume",
+                    "alert('Громкость должна быть от 0 до 100.');",
+                    true
+                );
+
                 return;
             }
 
