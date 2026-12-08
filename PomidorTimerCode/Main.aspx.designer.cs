@@ -132,6 +132,15 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.WebControls.Button OpenSettingsButton;
 
         /// <summary>
+        /// OpenStatisticsButton элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button OpenStatisticsButton;
+
+        /// <summary>
         /// SettingsPanel элемент управления.
         /// </summary>
         /// <remarks>
@@ -283,5 +292,59 @@ namespace PomidorTimerCode
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button ResetSettingsButton;
+
+        /// <summary>
+        /// StatisticsPanel элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel StatisticsPanel;
+
+        /// <summary>
+        /// CompletedCyclesLabel элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label CompletedCyclesLabel;
+
+        /// <summary>
+        /// CompletedWorkLabel элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label CompletedWorkLabel;
+
+        /// <summary>
+        /// CompletedShortBreaksLabel элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label CompletedShortBreaksLabel;
+
+        /// <summary>
+        /// CompletedLongBreaksLabel элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label CompletedLongBreaksLabel;
+
+        /// <summary>
+        /// CloseStatisticsButton элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button CloseStatisticsButton;
     }
 }

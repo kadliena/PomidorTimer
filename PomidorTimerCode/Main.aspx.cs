@@ -114,6 +114,54 @@ namespace PomidorTimerCode
             set { ViewState["CompletedWork"] = value; }
         }
 
+        // ======================== СТАТИСТИКА ТАЙМЕРА =============================
+
+        // количество полных циклов
+        private int CompletedCycles
+        {
+            get
+            {
+                return ViewState["CompletedCycles"] == null
+                    ? 0 : (int)ViewState["CompletedCycles"];
+            }
+            set { ViewState["CompletedCycles"] = value; }
+        }
+
+        // количество завершённых рабочих интервалов
+        private int CompletedWorkIntervals
+        {
+            get
+            {
+                return ViewState["CompletedWorkIntervals"] == null
+                    ? 0 : (int)ViewState["CompletedWorkIntervals"];
+            }
+            set { ViewState["CompletedWorkIntervals"] = value; }
+        }
+
+        // количество коротких перерывов
+        private int CompletedShortBreaks
+        {
+            get
+            {
+                return ViewState["CompletedShortBreaks"] == null
+                    ? 0 : (int)ViewState["CompletedShortBreaks"];
+            }
+            set { ViewState["CompletedShortBreaks"] = value; }
+        }
+
+        // количество длинных перерывов
+        private int CompletedLongBreaks
+        {
+            get
+            {
+                return ViewState["CompletedLongBreaks"] == null
+                    ? 0 : (int)ViewState["CompletedLongBreaks"];
+            }
+            set { ViewState["CompletedLongBreaks"] = value; }
+        }
+
+        // ============================================================================
+
         // проверка запуска
         private bool IsRunning
         {
@@ -229,6 +277,12 @@ namespace PomidorTimerCode
                 CurrentMode = "Work";
                 SecondsLeft = WorkMinutes * 60;
                 CompletedWork = 0;
+                // -------- статистика -------------
+                CompletedCycles = 0;
+                CompletedWorkIntervals = 0;
+                CompletedShortBreaks = 0;
+                CompletedLongBreaks = 0;
+                // ---------------------------------
                 IsRunning = false;
 
                 Timer1.Enabled = false;
@@ -308,6 +362,7 @@ namespace PomidorTimerCode
                 {
                     // завершён рабочий интервал
                     CompletedWork++;
+                    CompletedWorkIntervals++;
 
                     if (UseSequence && CompletedWork % 4 == 0)
                     {
@@ -327,6 +382,9 @@ namespace PomidorTimerCode
                     // после короткого перерыва начинается работа
                     CurrentMode = "Work";
                     SecondsLeft = WorkMinutes * 60;
+
+                    // завершён короткий перерыв
+                    CompletedShortBreaks++;
                 }
                 else if (CurrentMode == "LongBreak")
                 {
@@ -335,6 +393,11 @@ namespace PomidorTimerCode
                     SecondsLeft = WorkMinutes * 60;
 
                     CompletedWork = 0;
+
+                    // завершён длинный перерыв
+                    CompletedLongBreaks++;
+                    // полный цикл завершён
+                    CompletedCycles++;
 
                     // останавливаем таймер после полного цикла
                     IsRunning = false;
@@ -499,6 +562,31 @@ namespace PomidorTimerCode
             }
 
             SettingsPanel.Visible = true;
+        }
+
+        // СТАТИСТИКА
+
+        // открытие окна статистики
+        protected void OpenStatisticsButton_Click(object sender, EventArgs e)
+        {
+            UpdateStatistics();
+
+            StatisticsPanel.Visible = true;
+        }
+
+        // обновление отображения статистики
+        private void UpdateStatistics()
+        {
+            CompletedCyclesLabel.Text = CompletedCycles.ToString();
+            CompletedWorkLabel.Text = CompletedWorkIntervals.ToString();
+            CompletedShortBreaksLabel.Text = CompletedShortBreaks.ToString();
+            CompletedLongBreaksLabel.Text = CompletedLongBreaks.ToString();
+        }
+
+        // закрытие окна статистики
+        protected void CloseStatisticsButton_Click(object sender, EventArgs e)
+        {
+            StatisticsPanel.Visible = false;
         }
 
         // ЗВУКОВЫЕ УВЕДОМЛЕНИЯ
