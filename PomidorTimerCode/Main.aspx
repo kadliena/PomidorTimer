@@ -196,9 +196,8 @@
                             </tr>
 
                             <tr>
-                                <td colspan="2" style="text-align:center; padding-top:15px;">
-
-                                    <!-- Открытие настроек -->
+                                <!-- Открытие настроек -->
+                                <td style="text-align:center; padding-top:15px;">
                                     <asp:Button
                                         ID="OpenSettingsButton"
                                         runat="server"
@@ -206,7 +205,17 @@
                                         Height="40px"
                                         Width="150px"
                                         OnClick="OpenSettingsButton_Click" />
+                                </td>
 
+                                <!-- Кнопка статистики -->
+                                <td style="text-align:center; padding-top:15px;">
+                                    <asp:Button
+                                        ID="OpenStatisticsButton"
+                                        runat="server"
+                                        Text="Статистика"
+                                        Height="40px"
+                                        Width="150px"
+                                        OnClick="OpenStatisticsButton_Click" />
                                 </td>
                             </tr>
                         </table>
@@ -377,6 +386,79 @@
                             CausesValidation="false"
                             UseSubmitBehavior="false"/>
                     </p>
+                    </div>
+                </asp:Panel>
+
+
+                <!-- ПАНЕЛЬ СТАТИСТИКИ -->
+                <asp:Panel
+                    ID="StatisticsPanel"
+                    runat="server"
+                    Visible="false"
+                    CssClass="settings-overlay">
+
+                    <div class="settings-window">
+
+                        <h2>Статистика</h2>
+
+                        <hr />
+
+                        <!-- Количество полных циклов -->
+                        <p>
+                            <strong>Полные циклы:</strong>
+
+                            <asp:Label
+                                ID="CompletedCyclesLabel"
+                                runat="server"
+                                Text="0">
+                            </asp:Label>
+                        </p>
+
+                        <!-- Количество рабочих интервалов -->
+                        <p>
+                            <strong>Рабочие интервалы:</strong>
+
+                            <asp:Label
+                                ID="CompletedWorkLabel"
+                                runat="server"
+                                Text="0">
+                            </asp:Label>
+                        </p>
+
+                        <!-- Количество коротких перерывов -->
+                        <p>
+                            <strong>Короткие перерывы:</strong>
+
+                            <asp:Label
+                                ID="CompletedShortBreaksLabel"
+                                runat="server"
+                                Text="0">
+                            </asp:Label>
+                        </p>
+
+                        <!-- Количество длинных перерывов -->
+                        <p>
+                            <strong>Длинные перерывы:</strong>
+                            <asp:Label
+                                ID="CompletedLongBreaksLabel"
+                                runat="server"
+                                Text="0">
+                            </asp:Label>
+                        </p>
+
+                        <hr />
+
+                        <!-- Кнопка закрытия -->
+                        <p style="text-align:center;">
+                            <asp:Button
+                                ID="CloseStatisticsButton"
+                                runat="server"
+                                Text="Закрыть"
+                                Height="40px"
+                                Width="150px"
+                                OnClick="CloseStatisticsButton_Click"
+                                CausesValidation="false" />
+                        </p>
                     </div>
                 </asp:Panel>
 
