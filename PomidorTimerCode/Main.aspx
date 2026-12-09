@@ -356,6 +356,29 @@
                     </p>
                     <hr />
 
+                    <!-- РАЗДЕЛ ВНЕШНИЙ ВИД -->
+                    <h3>Внешний вид</h3>
+                    
+                    <!-- Выбор темы оформления -->
+                    <p>
+                        <asp:Label
+                            ID="ThemeLabel"
+                            runat="server"
+                            Text="Тема оформления:">
+                        </asp:Label>
+
+                        <asp:DropDownList
+                            ID="ThemeDropDown"
+                            runat="server">
+
+                            <asp:ListItem Text="Светлая" Value="light" />
+                            <asp:ListItem Text="Тёмная" Value="dark" />
+
+                        </asp:DropDownList>
+                    </p>
+
+                    <hr />
+
 
                     <!-- КНОПКИ УПРАВЛЕНИЯ НАСТРОЙКАМИ -->
                     <p>
