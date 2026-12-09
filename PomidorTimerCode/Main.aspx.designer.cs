@@ -267,6 +267,24 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.WebControls.TextBox VolumeInput;
 
         /// <summary>
+        /// ThemeLabel элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label ThemeLabel;
+
+        /// <summary>
+        /// ThemeDropDown элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ThemeDropDown;
+
+        /// <summary>
         /// SaveSettingsButton элемент управления.
         /// </summary>
         /// <remarks>

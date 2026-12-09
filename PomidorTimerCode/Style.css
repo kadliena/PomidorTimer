@@ -31,3 +31,313 @@ body {
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
     box-sizing: border-box;
 }
+
+
+
+/*  ОБЩЕЕ ОФОРМЛЕНИЕ */
+
+/* Подключаем шрифт Montserrat */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+    /* СВЕТЛАЯ ТЕМА */
+
+    body.theme-light {
+        background: linear-gradient(135deg, #F5ECD1, #E1CAA6);
+        background-attachment: fixed;
+        color: #1E0912;
+    }
+
+        /* Основная панель таймера */
+        body.theme-light #Panel1 {
+            background-color: #FFFAED !important;
+            border: 1px solid #E1CAA6 !important;
+            border-radius: 24px;
+            color: #1E0912;
+            box-shadow: 0 10px 35px rgba(43, 32, 52, 0.12);
+        }
+
+        /* Цифры таймера */
+        body.theme-light #Label1 {
+            color: #37435F;
+            font-weight: 800;
+        }
+
+        /* Окно настроек и статистики */
+        body.theme-light .settings-window {
+            background-color: #FFFAED;
+            color: #1E0912;
+            border: 1px solid #E1CAA6;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(43, 32, 52, 0.18);
+        }
+
+        /* Заголовки */
+        body.theme-light h2,
+        body.theme-light h3 {
+            color: #2B2034;
+            font-weight: 700;
+        }
+
+        /* Обычные кнопки */
+        body.theme-light input[type="submit"] {
+            background-color: #37435F;
+            color: #F5ECD1;
+            border: 1px solid #37435F;
+            border-radius: 12px;
+        }
+
+            /* Наведение на обычные кнопки */
+            body.theme-light input[type="submit"]:hover {
+                background-color: #2B2034;
+                border-color: #2B2034;
+            }
+
+        /* Поля ввода и списки */
+        body.theme-light input[type="number"],
+        body.theme-light select {
+            background-color: #F5ECD1;
+            color: #1E0912;
+            border: 1px solid #74838A;
+            border-radius: 10px;
+        }
+
+        /* Разделительные линии */
+        body.theme-light hr {
+            border: none;
+            border-top: 1px solid #E1CAA6;
+        }
+
+
+    /*    ТЁМНАЯ ТЕМА */
+
+    body.theme-dark {
+        background: linear-gradient(135deg, #1E0912, #16070D);
+        background-attachment: fixed;
+        color: #F5ECD1;
+    }
+
+        /* Основная панель таймера */
+        body.theme-dark #Panel1 {
+            background-color: #2B2034 !important;
+            border: 1px solid #37435F !important;
+            border-radius: 24px;
+            color: #F5ECD1;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Цифры таймера */
+        body.theme-dark #Label1 {
+            color: #E1CAA6;
+            font-weight: 800;
+        }
+
+        /* Окно настроек и статистики */
+        body.theme-dark .settings-window {
+            background-color: #2B2034;
+            color: #F5ECD1;
+            border: 1px solid #37435F;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Заголовки */
+        body.theme-dark h2,
+        body.theme-dark h3 {
+            color: #E1CAA6;
+            font-weight: 700;
+        }
+
+        /* Обычные кнопки */
+        body.theme-dark input[type="submit"] {
+            background-color: #37435F;
+            color: #F5ECD1;
+            border: 1px solid #74838A;
+            border-radius: 12px;
+        }
+
+            /* Наведение на обычные кнопки */
+            body.theme-dark input[type="submit"]:hover {
+                background-color: #74838A;
+                color: #1E0912;
+            }
+
+        /* Поля ввода и списки */
+        body.theme-dark input[type="number"],
+        body.theme-dark select {
+            background-color: #1E0912;
+            color: #F5ECD1;
+            border: 1px solid #74838A;
+            border-radius: 10px;
+        }
+
+        /* Разделительные линии */
+        body.theme-dark hr {
+            border: none;
+            border-top: 1px solid #37435F;
+        }
+
+
+    /* ОБЩЕЕ ОФОРМЛЕНИЕ КНОПОК */
+
+    body input[type="submit"] {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        /* Эффект нажатия */
+        body input[type="submit"]:active {
+            transform: scale(0.97);
+        }
+
+    /* Поля ввода */
+    body input[type="number"],
+    body select {
+        font-family: 'Montserrat', sans-serif;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+/* Размытие фона под окном настроек */
+.settings-overlay {
+    backdrop-filter: blur(5px);
+}
+
+
+/*    КНОПКИ ВЫБОРА РЕЖИМА ТАЙМЕРа */
+
+/* Общий вид кнопок режимов */
+body input.mode-button {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+/* Светлая тема — невыбранные режимы */
+body.theme-light input.mode-button {
+    color: #37435F;
+}
+
+    /* Светлая тема — выбранный режим */
+    body.theme-light input.mode-button.selected {
+        background-color: #37435F;
+        color: #F5ECD1;
+        border-color: #37435F;
+    }
+
+    /* Наведение на невыбранный режим */
+    body.theme-light input.mode-button:not(.selected):hover {
+        background-color: rgba(116, 131, 138, 0.15);
+        border-color: #74838A;
+    }
+
+/* Тёмная тема — невыбранные режимы */
+body.theme-dark input.mode-button {
+    background: transparent;
+    color: #F5ECD1;
+}
+
+    /* Тёмная тема — выбранный режим */
+    body.theme-dark input.mode-button.selected {
+        background-color: #74838A;
+        color: #1E0912;
+        border-color: #74838A;
+    }
+
+    /* Наведение на невыбранный режим */
+    body.theme-dark input.mode-button:not(.selected):hover {
+        background-color: rgba(55, 67, 95, 0.55);
+        border-color: #74838A;
+    }
+
+
+
+
+
+
+
+/* СВЕТЛАЯ ТЕМА */
+
+/* Основной фон страницы */
+/*body.theme-light {
+    background-color: #f5f5f5;
+    color: #222222;
+}*/
+
+    /* Основная панель таймера */
+    /*body.theme-light #Panel1 {
+        background-color: #ffffff;
+        border-color: #cccccc;
+        color: #222222;
+    }*/
+
+    /* Цифры таймера */
+    /*body.theme-light #Label1 {
+        color: #222222;
+    }*/
+
+    /* Окно настроек и статистики */
+    /*body.theme-light .settings-window {
+        background-color: #ffffff;
+        color: #222222;
+    }*/
+
+    /* Поля ввода, списки и кнопки */
+    /*body.theme-light input[type="submit"],
+    body.theme-light input[type="number"],
+    body.theme-light select {
+        background-color: #f3f3f3;
+        color: #222222;
+        border-color: #cccccc;
+    }*/
+
+    /* Разделительные линии */
+    /*body.theme-light hr {
+        border-color: #dddddd;
+    }*/
+
+/* ТЁМНАЯ ТЕМА */
+
+/* Основной фон страницы */
+/*body.theme-dark {
+    background-color: #202124;
+    color: #f1f1f1;
+}*/
+
+    /* Основная панель таймера */
+    /*body.theme-dark #Panel1 {
+        background-color: #303238;
+        border-color: #555555;
+        color: #f1f1f1;
+    }*/
+
+    /* Цифры таймера */
+    /*body.theme-dark #Label1 {
+        color: #ffffff;
+    }*/
+
+    /* Окно настроек и статистики */
+    /*body.theme-dark .settings-window {
+        background-color: #303238;
+        color: #f1f1f1;
+    }*/
+
+    /* Поля ввода, списки и кнопки */
+    /*body.theme-dark input[type="submit"],
+    body.theme-dark input[type="number"],
+    body.theme-dark select {
+        background-color: #41444b;
+        color: #ffffff;
+        border-color: #60636a;
+    }*/
+
+    /* Разделительные линии */
+    /*body.theme-dark hr {
+        border-color: #555555;
+    }*/

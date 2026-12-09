@@ -83,6 +83,17 @@ namespace PomidorTimerCode
             set { Session["SoundVolume"] = value; }
         }
 
+        // ТЕМА ОФОРМЛЕНИЯ
+        // выбранная тема приложения
+        private string SelectedTheme
+        {
+            get
+            {
+                return Session["SelectedTheme"] == null ? "light" : (string)Session["SelectedTheme"];
+            }
+            set { Session["SelectedTheme"] = value; }
+        }
+
         // СОСТОЯНИЕ ТАЙМЕРА
         // оставшееся время в секундах
         private int SecondsLeft
@@ -223,6 +234,29 @@ namespace PomidorTimerCode
             UpdateLabel();
         }
 
+        // применение выбранной темы оформления
+        private void ApplyTheme(string scriptKey)
+        {
+            // определяем класс оформления
+            string themeClass = "theme-light";
+
+            if (SelectedTheme == "dark")
+            {
+                themeClass = "theme-dark";
+            }
+
+            // применяем выбранную тему к странице
+            string script = "document.body.className = '" + themeClass + "';";
+
+            ScriptManager.RegisterStartupScript(
+                UpdatePanel1,
+                UpdatePanel1.GetType(),
+                scriptKey,
+                script,
+                true
+            );
+        }
+
         // заполнение полей настроек сохранёнными значениями
         private void LoadSettings()
         {
@@ -235,6 +269,9 @@ namespace PomidorTimerCode
             SoundDropDown.SelectedValue = SelectedSound;
             SoundEnabledCheckBox.Checked = SoundEnabled;
             VolumeInput.Text = SoundVolume.ToString();
+
+            // загружаем выбранную тему оформления
+            ThemeDropDown.SelectedValue = SelectedTheme;
         }
 
         // ЗАГРУЗКА СТРАНИЦЫ
@@ -266,6 +303,8 @@ namespace PomidorTimerCode
         protected void Page_Load(object sender, EventArgs e)
         {
             ConfigureSettingsInputs();
+
+            ApplyTheme("ApplyThemeOnLoad");
 
             CancelSettingsButton.Attributes["formnovalidate"] = "formnovalidate";
             ResetSettingsButton.Attributes["formnovalidate"] = "formnovalidate";
@@ -522,6 +561,12 @@ namespace PomidorTimerCode
             SoundEnabled = SoundEnabledCheckBox.Checked;
             SoundVolume = volume;
 
+            // сохраняем выбранную тему оформления
+            SelectedTheme = ThemeDropDown.SelectedValue;
+
+            // применяем новую тему
+            ApplyTheme("ApplyThemeAfterSave");
+
             // если таймер остановлен, обновляем его время
             if (!IsRunning)
             {
@@ -541,18 +586,26 @@ namespace PomidorTimerCode
         // сброс настроек
         protected void ResetSettingsButton_Click(object sender, EventArgs e)
         {
+            // интервалы
             WorkMinutes = 25;
             ShortBreakMinutes = 5;
             LongBreakMinutes = 15;
 
             UseSequence = true;
 
+            // звук
             SelectedSound = "bell";
             SoundEnabled = true;
             SoundVolume = 50;
 
+            // тема
+            SelectedTheme = "light";
+
             // обновляем поля настроек
             LoadSettings();
+
+            // применяем светлую тему
+            ApplyTheme("ApplyThemeAfterReset");
 
             // если таймер остановлен, обновляем его время
             if (!IsRunning)
