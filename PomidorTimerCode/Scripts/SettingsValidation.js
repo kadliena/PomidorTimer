@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // закрытие окна настроек при нажатии за пределами окна
 function closeSettingsOnOutsideClick(event) {
     if (event.target === event.currentTarget) {
-        const cancelButton = document.getElementById("CancelSettingsButton");
+        const cancelButton = document.getElementById("btnCancelSettings");
 
         if (cancelButton) {
             cancelButton.click();
@@ -85,4 +85,42 @@ function closeSettingsOnOutsideClick(event) {
     }
 }
 
+// закрытие окна статистики при нажатии за пределами окна
+function closeStatisticsOnOutsideClick(event) {
+    if (event.target === event.currentTarget) {
+        const closeButton = document.getElementById("btnCloseStatistics");
+
+        if (closeButton) {
+            closeButton.click();
+        }
+    }
+}
+
+// открыть окно со справочной информацией
+function openHelpModal() {
+    document.getElementById("HelpModal").style.display = "flex";
+}
+
+// закрыть окно; клик за пределами тоже закрывает
+function closeHelpModal(event) {
+    if (event && event.target !== event.currentTarget) {
+        return;
+    }
+    document.getElementById("HelpModal").style.display = "none";
+}
+
+// переключение вкладки внутри справочного окна
+function showHelpTab(tabName, button) {
+    var contents = document.querySelectorAll(".help-content");
+    for (var i = 0; i < contents.length; i++) {
+        contents[i].style.display = "none";
+    }
+    document.getElementById("tab-" + tabName).style.display = "block";
+
+    var tabs = document.querySelectorAll(".help-tab");
+    for (var j = 0; j < tabs.length; j++) {
+        tabs[j].classList.remove("active");
+    }
+    button.classList.add("active");
+}
 

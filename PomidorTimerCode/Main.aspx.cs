@@ -306,10 +306,10 @@ namespace PomidorTimerCode
 
             ApplyTheme("ApplyThemeOnLoad");
 
-            CancelSettingsButton.Attributes["formnovalidate"] = "formnovalidate";
-            ResetSettingsButton.Attributes["formnovalidate"] = "formnovalidate";
+            btnCancelSettings.Attributes["formnovalidate"] = "formnovalidate";
+            btnResetSettings.Attributes["formnovalidate"] = "formnovalidate";
 
-            ScriptManager1.RegisterPostBackControl(SaveSettingsButton);
+            ScriptManager1.RegisterPostBackControl(btnSaveSettings);
 
             if (!IsPostBack)
             {
@@ -333,26 +333,25 @@ namespace PomidorTimerCode
 
         // ВЫБОР РЕЖИМА ТАЙМЕРА
         // рабочий интервал (помидор)
-        protected void Button1_Click(object sender, EventArgs e)
+        protected void btnWorkPeriod_Click(object sender, EventArgs e)
         {
             SetInterval("Work");
         }
 
         // короткий перерыв
-        protected void Button2_Click(object sender, EventArgs e)
+        protected void btnShortBreak_Click(object sender, EventArgs e)
         {
             SetInterval("Break");
         }
-
         // длинный перерыв
-        protected void Button3_Click(object sender, EventArgs e)
+        protected void btnLongBreak_Click(object sender, EventArgs e)
         {
             SetInterval("LongBreak");
         }
 
         // УПРАВЛЕНИЕ ТАЙМЕРОМ
         // старт
-        protected void Button4_Click(object sender, EventArgs e)
+        protected void btnStart_Click(object sender, EventArgs e)
         {
             if (SecondsLeft > 0)
             {
@@ -362,14 +361,13 @@ namespace PomidorTimerCode
         }
 
         // пауза
-        protected void Button5_Click(object sender, EventArgs e)
+        protected void btnPause_Click(object sender, EventArgs e)
         {
             IsRunning = false;
             Timer1.Enabled = false;
         }
-
         // сброс
-        protected void Button7_Click(object sender, EventArgs e)
+        protected void btnCancel_Click(object sender, EventArgs e)
         {
             IsRunning = false;
             Timer1.Enabled = false;
@@ -452,14 +450,14 @@ namespace PomidorTimerCode
 
         // НАСТРОЙКИ
         // открытие настроек
-        protected void OpenSettingsButton_Click(object sender, EventArgs e)
+        protected void btnOpenSettings_Click(object sender, EventArgs e)
         {
             LoadSettings();
             SettingsPanel.Visible = true;
         }
 
         // сохранение настроек
-        protected void SaveSettingsButton_Click(object sender, EventArgs e)
+        protected void btnSaveSettings_Click(object sender, EventArgs e)
         {
             int work;
             int shortBreak;
@@ -578,13 +576,13 @@ namespace PomidorTimerCode
         }
 
         // отмена изменений
-        protected void CancelSettingsButton_Click(object sender, EventArgs e)
+        protected void btnCancelSettings_Click(object sender, EventArgs e)
         {
             SettingsPanel.Visible = false;
         }
 
         // сброс настроек
-        protected void ResetSettingsButton_Click(object sender, EventArgs e)
+        protected void btnResetSettings_Click(object sender, EventArgs e)
         {
             // интервалы
             WorkMinutes = 25;
@@ -618,9 +616,8 @@ namespace PomidorTimerCode
         }
 
         // СТАТИСТИКА
-
         // открытие окна статистики
-        protected void OpenStatisticsButton_Click(object sender, EventArgs e)
+        protected void btnOpenStatistics_Click(object sender, EventArgs e)
         {
             UpdateStatistics();
 
@@ -637,7 +634,7 @@ namespace PomidorTimerCode
         }
 
         // закрытие окна статистики
-        protected void CloseStatisticsButton_Click(object sender, EventArgs e)
+        protected void btnCloseStatistics_Click(object sender, EventArgs e)
         {
             StatisticsPanel.Visible = false;
         }

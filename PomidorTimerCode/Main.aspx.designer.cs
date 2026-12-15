@@ -60,31 +60,31 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.Timer Timer1;
 
         /// <summary>
-        /// Button1 элемент управления.
+        /// btnWorkPeriod элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button1;
+        protected global::System.Web.UI.WebControls.Button btnWorkPeriod;
 
         /// <summary>
-        /// Button2 элемент управления.
+        /// btnShortBreak элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button2;
+        protected global::System.Web.UI.WebControls.Button btnShortBreak;
 
         /// <summary>
-        /// Button3 элемент управления.
+        /// btnLongBreak элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button3;
+        protected global::System.Web.UI.WebControls.Button btnLongBreak;
 
         /// <summary>
         /// Label1 элемент управления.
@@ -96,49 +96,49 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.WebControls.Label Label1;
 
         /// <summary>
-        /// Button4 элемент управления.
+        /// btnStart элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button4;
+        protected global::System.Web.UI.WebControls.Button btnStart;
 
         /// <summary>
-        /// Button5 элемент управления.
+        /// btnPause элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button5;
+        protected global::System.Web.UI.WebControls.Button btnPause;
 
         /// <summary>
-        /// Button7 элемент управления.
+        /// btnCancel элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button Button7;
+        protected global::System.Web.UI.WebControls.Button btnCancel;
 
         /// <summary>
-        /// OpenSettingsButton элемент управления.
+        /// btnSettings элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button OpenSettingsButton;
+        protected global::System.Web.UI.WebControls.Button btnSettings;
 
         /// <summary>
-        /// OpenStatisticsButton элемент управления.
+        /// btnStatistics элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button OpenStatisticsButton;
+        protected global::System.Web.UI.WebControls.Button btnStatistics;
 
         /// <summary>
         /// SettingsPanel элемент управления.
@@ -231,13 +231,13 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.WebControls.DropDownList SoundDropDown;
 
         /// <summary>
-        /// PreviewSoundButton элемент управления.
+        /// btnPreviewSound элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button PreviewSoundButton;
+        protected global::System.Web.UI.WebControls.Button btnPreviewSound;
 
         /// <summary>
         /// SoundEnabledCheckBox элемент управления.
@@ -285,31 +285,31 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.WebControls.DropDownList ThemeDropDown;
 
         /// <summary>
-        /// SaveSettingsButton элемент управления.
+        /// btnSaveSettings элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button SaveSettingsButton;
+        protected global::System.Web.UI.WebControls.Button btnSaveSettings;
 
         /// <summary>
-        /// CancelSettingsButton элемент управления.
+        /// btnCancelSettings элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button CancelSettingsButton;
+        protected global::System.Web.UI.WebControls.Button btnCancelSettings;
 
         /// <summary>
-        /// ResetSettingsButton элемент управления.
+        /// btnResetSettings элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button ResetSettingsButton;
+        protected global::System.Web.UI.WebControls.Button btnResetSettings;
 
         /// <summary>
         /// StatisticsPanel элемент управления.
@@ -357,12 +357,21 @@ namespace PomidorTimerCode
         protected global::System.Web.UI.WebControls.Label CompletedLongBreaksLabel;
 
         /// <summary>
-        /// CloseStatisticsButton элемент управления.
+        /// btnCloseStatistics элемент управления.
         /// </summary>
         /// <remarks>
         /// Автоматически созданное поле.
         /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button CloseStatisticsButton;
+        protected global::System.Web.UI.WebControls.Button btnCloseStatistics;
+
+        /// <summary>
+        /// HelpButton элемент управления.
+        /// </summary>
+        /// <remarks>
+        /// Автоматически созданное поле.
+        /// Для изменения переместите объявление поля из файла конструктора в файл кода программной части.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button HelpButton;
     }
 }
