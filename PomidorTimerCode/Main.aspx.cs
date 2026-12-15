@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using PomidorTimerCode.Logic;
 
 namespace PomidorTimerCode
 {
@@ -94,122 +95,28 @@ namespace PomidorTimerCode
             set { Session["SelectedTheme"] = value; }
         }
 
-        // СОСТОЯНИЕ ТАЙМЕРА
-        // оставшееся время в секундах
-        private int SecondsLeft
+
+        // ЛОГИКА ТАЙМЕРА
+        private PomodoroTimer Timer
         {
             get
             {
-                return ViewState["SecondsLeft"] == null ? WorkMinutes * 60 : (int)ViewState["SecondsLeft"];
+                if (ViewState["PomodoroTimer"] == null)
+                    ViewState["PomodoroTimer"] = new PomodoroTimer();
+                return (PomodoroTimer)ViewState["PomodoroTimer"];
             }
-            set { ViewState["SecondsLeft"] = value; }
+            set { ViewState["PomodoroTimer"] = value; }
         }
 
-        // проверка текущего режима работы
-        private string CurrentMode
-        {
-            get
-            {
-                return ViewState["CurrentMode"] == null ? "Work" : (string)ViewState["CurrentMode"];
-            }
-            set { ViewState["CurrentMode"] = value; }
-        }
-
-        // количество пройденных интервалов
-        private int CompletedWork
-        {
-            get
-            {
-                return ViewState["CompletedWork"] == null ? 0 : (int)ViewState["CompletedWork"];
-            }
-            set { ViewState["CompletedWork"] = value; }
-        }
-
-        // ======================== СТАТИСТИКА ТАЙМЕРА =============================
-
-        // количество полных циклов
-        private int CompletedCycles
-        {
-            get
-            {
-                return ViewState["CompletedCycles"] == null
-                    ? 0 : (int)ViewState["CompletedCycles"];
-            }
-            set { ViewState["CompletedCycles"] = value; }
-        }
-
-        // количество завершённых рабочих интервалов
-        private int CompletedWorkIntervals
-        {
-            get
-            {
-                return ViewState["CompletedWorkIntervals"] == null
-                    ? 0 : (int)ViewState["CompletedWorkIntervals"];
-            }
-            set { ViewState["CompletedWorkIntervals"] = value; }
-        }
-
-        // количество коротких перерывов
-        private int CompletedShortBreaks
-        {
-            get
-            {
-                return ViewState["CompletedShortBreaks"] == null
-                    ? 0 : (int)ViewState["CompletedShortBreaks"];
-            }
-            set { ViewState["CompletedShortBreaks"] = value; }
-        }
-
-        // количество длинных перерывов
-        private int CompletedLongBreaks
-        {
-            get
-            {
-                return ViewState["CompletedLongBreaks"] == null
-                    ? 0 : (int)ViewState["CompletedLongBreaks"];
-            }
-            set { ViewState["CompletedLongBreaks"] = value; }
-        }
-
-        // ============================================================================
-
-        // проверка запуска
-        private bool IsRunning
-        {
-            get
-            {
-                return ViewState["IsRunning"] != null && (bool)ViewState["IsRunning"];
-            }
-            set { ViewState["IsRunning"] = value; }
-        }
 
         // ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
-        // получение продолжительности выбранного интервала
-        private int GetIntervalMinutes(string mode)
-        {
-            if (mode == "Work")
-                return WorkMinutes;
-
-            if (mode == "Break")
-                return ShortBreakMinutes;
-
-            return LongBreakMinutes;
-        }
-
         // обновление отображения времени
         private void UpdateLabel()
         {
-            Label1.Text = string.Format(
-                "{0:D2}:{1:D2}",
-                SecondsLeft / 60,
-                SecondsLeft % 60
-            );
+            Label1.Text = string.Format("{0:D2}:{1:D2}", Timer.SecondsLeft / 60, Timer.SecondsLeft % 60);
 
             // обновляем время в заголовке вкладки браузера
-            string script = string.Format(
-                "updatePomodoroTabTimer({0});",
-                SecondsLeft
-            );
+            string script = string.Format("updatePomodoroTabTimer({0});", Timer.SecondsLeft);
 
             ScriptManager.RegisterStartupScript(
                 UpdatePanel1,
@@ -220,19 +127,6 @@ namespace PomidorTimerCode
             );
         }
 
-
-        // установка нового интервала
-        private void SetInterval(string mode)
-        {
-            CurrentMode = mode;
-            SecondsLeft = GetIntervalMinutes(mode);
-            SecondsLeft *= 60;
-
-            IsRunning = false;
-            Timer1.Enabled = false;
-
-            UpdateLabel();
-        }
 
         // применение выбранной темы оформления
         private void ApplyTheme(string scriptKey)
@@ -313,19 +207,13 @@ namespace PomidorTimerCode
 
             if (!IsPostBack)
             {
-                CurrentMode = "Work";
-                SecondsLeft = WorkMinutes * 60;
-                CompletedWork = 0;
-                // -------- статистика -------------
-                CompletedCycles = 0;
-                CompletedWorkIntervals = 0;
-                CompletedShortBreaks = 0;
-                CompletedLongBreaks = 0;
-                // ---------------------------------
-                IsRunning = false;
-
-                Timer1.Enabled = false;
-
+                Timer = new PomodoroTimer
+                {
+                    WorkMinutes = WorkMinutes,
+                    ShortBreakMinutes = ShortBreakMinutes,
+                    LongBreakMinutes = LongBreakMinutes,
+                    UseSequence = UseSequence
+                };
                 UpdateLabel();
             }
         }
@@ -335,115 +223,67 @@ namespace PomidorTimerCode
         // рабочий интервал (помидор)
         protected void btnWorkPeriod_Click(object sender, EventArgs e)
         {
-            SetInterval("Work");
+            //SetInterval("Work");
+            Timer.SetInterval("Work");
+            Timer1.Enabled = false;
+            UpdateLabel();
         }
 
         // короткий перерыв
         protected void btnShortBreak_Click(object sender, EventArgs e)
         {
-            SetInterval("Break");
+            //SetInterval("Break");
+            Timer.SetInterval("Break");
+            Timer1.Enabled = false;
+            UpdateLabel();
         }
         // длинный перерыв
         protected void btnLongBreak_Click(object sender, EventArgs e)
         {
-            SetInterval("LongBreak");
+            //SetInterval("LongBreak");
+            Timer.SetInterval("LongBreak");
+            Timer1.Enabled = false;
+            UpdateLabel();
         }
 
         // УПРАВЛЕНИЕ ТАЙМЕРОМ
         // старт
         protected void btnStart_Click(object sender, EventArgs e)
         {
-            if (SecondsLeft > 0)
-            {
-                IsRunning = true;
-                Timer1.Enabled = true;
-            }
+            Timer.Start();
+            Timer1.Enabled = Timer.IsRunning;
         }
 
         // пауза
         protected void btnPause_Click(object sender, EventArgs e)
         {
-            IsRunning = false;
+            Timer.Pause();
             Timer1.Enabled = false;
         }
         // сброс
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            IsRunning = false;
+            Timer.Reset();
             Timer1.Enabled = false;
-
-            SecondsLeft = GetIntervalMinutes(CurrentMode) * 60;
-
             UpdateLabel();
         }
 
         // ТАЙМЕР
         protected void Timer1_Tick(object sender, EventArgs e)
         {
-            if (!IsRunning)
+            if (!Timer.IsRunning)
             {
                 Timer1.Enabled = false;
                 return;
             }
 
-            // уменьшается оставшееся время
-            if (SecondsLeft > 0)
-            {
-                SecondsLeft--;
-            }
+            bool finished = Timer.Tick();
 
-            // проверяем завершение интервала
-            if (SecondsLeft <= 0)
-            {
-                if (CurrentMode == "Work")
-                {
-                    // завершён рабочий интервал
-                    CompletedWork++;
-                    CompletedWorkIntervals++;
-
-                    if (UseSequence && CompletedWork % 4 == 0)
-                    {
-                        // после четырёх рабочих интервалов начинается длинный перерыв
-                        CurrentMode = "LongBreak";
-                        SecondsLeft = LongBreakMinutes * 60;
-                    }
-                    else
-                    {
-                        // начинается короткий перерыв
-                        CurrentMode = "Break";
-                        SecondsLeft = ShortBreakMinutes * 60;
-                    }
-                }
-                else if (CurrentMode == "Break")
-                {
-                    // после короткого перерыва начинается работа
-                    CurrentMode = "Work";
-                    SecondsLeft = WorkMinutes * 60;
-
-                    // завершён короткий перерыв
-                    CompletedShortBreaks++;
-                }
-                else if (CurrentMode == "LongBreak")
-                {
-                    // полный цикл завершён
-                    CurrentMode = "Work";
-                    SecondsLeft = WorkMinutes * 60;
-
-                    CompletedWork = 0;
-
-                    // завершён длинный перерыв
-                    CompletedLongBreaks++;
-                    // полный цикл завершён
-                    CompletedCycles++;
-
-                    // останавливаем таймер после полного цикла
-                    IsRunning = false;
-                    Timer1.Enabled = false;
-                }
-
-                // воспроизводим звуковое уведомление
+            if (finished)
                 PlayFinishSound();
-            }
+
+            if (!Timer.IsRunning)
+                Timer1.Enabled = false;
 
             UpdateLabel();
         }
@@ -565,10 +405,17 @@ namespace PomidorTimerCode
             // применяем новую тему
             ApplyTheme("ApplyThemeAfterSave");
 
+
+            // синхронизируем настройки с объектом таймера
+            Timer.WorkMinutes = work;
+            Timer.ShortBreakMinutes = shortBreak;
+            Timer.LongBreakMinutes = longBreak;
+            Timer.UseSequence = SequenceCheckBox.Checked;
+
             // если таймер остановлен, обновляем его время
-            if (!IsRunning)
+            if (!Timer.IsRunning)
             {
-                SecondsLeft = GetIntervalMinutes(CurrentMode) * 60;
+                Timer.Reset();
                 UpdateLabel();
             }
 
@@ -605,10 +452,16 @@ namespace PomidorTimerCode
             // применяем светлую тему
             ApplyTheme("ApplyThemeAfterReset");
 
+
+            Timer.WorkMinutes = 25;
+            Timer.ShortBreakMinutes = 5;
+            Timer.LongBreakMinutes = 15;
+            Timer.UseSequence = true;
+
             // если таймер остановлен, обновляем его время
-            if (!IsRunning)
+            if (!Timer.IsRunning)
             {
-                SecondsLeft = GetIntervalMinutes(CurrentMode) * 60;
+                Timer.Reset();
                 UpdateLabel();
             }
 
@@ -627,10 +480,10 @@ namespace PomidorTimerCode
         // обновление отображения статистики
         private void UpdateStatistics()
         {
-            CompletedCyclesLabel.Text = CompletedCycles.ToString();
-            CompletedWorkLabel.Text = CompletedWorkIntervals.ToString();
-            CompletedShortBreaksLabel.Text = CompletedShortBreaks.ToString();
-            CompletedLongBreaksLabel.Text = CompletedLongBreaks.ToString();
+            CompletedCyclesLabel.Text = Timer.CompletedCycles.ToString();
+            CompletedWorkLabel.Text = Timer.CompletedWorkIntervals.ToString();
+            CompletedShortBreaksLabel.Text = Timer.CompletedShortBreaks.ToString();
+            CompletedLongBreaksLabel.Text = Timer.CompletedLongBreaks.ToString();
         }
 
         // закрытие окна статистики
