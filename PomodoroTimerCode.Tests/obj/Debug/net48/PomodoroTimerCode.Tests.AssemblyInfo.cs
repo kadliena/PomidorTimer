@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PomodoroTimerCode.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b5ee174a119fbcde6da231f9f6ed66eba87e893")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7e8cbba7c7772a91c9deedb24dde9e54ef0231e")]
 [assembly: System.Reflection.AssemblyProductAttribute("PomodoroTimerCode.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PomodoroTimerCode.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
